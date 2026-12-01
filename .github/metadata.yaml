@@ -1,0 +1,12 @@
+# .github/metadata.yaml
+# Triaged by AI-assisted bulk pass (2026-04-29).
+description: "Swift implementation of RFC 4007: IPv6 Scoped Address Architecture."
+topics:
+  - standards
+  - rfc
+  - rfc-4007
+  - ipv6
+homepage: "https://rule.codes"
+readme:
+  family: E
+layer: standards
