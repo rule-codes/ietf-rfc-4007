@@ -3,7 +3,6 @@
     import Byte
     public import RFC_4007
     import RFC_4291
-    import RFC_4291
     import RFC_5952
     import Serializer
 

@@ -28,6 +28,7 @@ extension IETF.RFC.`4007`.IPv6.Address.Zone {
         switch byte {
         case 0x30...0x39, 0x41...0x5A, 0x61...0x7A, 0x2D, 0x2E, 0x5F:
             return true
+
         default:
             return false
         }
