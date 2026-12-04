@@ -2,4 +2,4 @@ version: 1
 builder:
   configs:
   - documentation_targets:
-    - RFC 4007
+    - IETF RFC 4007

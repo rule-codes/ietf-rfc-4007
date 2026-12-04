@@ -1,7 +1,7 @@
 #if Coder
     import ASCII
     import Byte
-    public import RFC_4007
+    public import IETF_RFC_4007
     import RFC_4291
     import RFC_5952
     import Serializer

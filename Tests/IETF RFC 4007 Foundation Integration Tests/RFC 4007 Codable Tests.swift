@@ -1,7 +1,7 @@
 #if Coder
     import Foundation
-    import RFC_4007
-    import RFC_4007_Foundation_Integration
+    import IETF_RFC_4007
+    import IETF_RFC_4007_Foundation_Integration
     import RFC_4291
     import Testing
 

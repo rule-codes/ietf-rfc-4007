@@ -11,10 +11,10 @@ let package = Package(
         .visionOS(.v27),
     ],
     products: [
-        .library(name: "RFC 4007", targets: ["RFC 4007"]),
+        .library(name: "IETF RFC 4007", targets: ["IETF RFC 4007"]),
         .library(
-            name: "RFC 4007 Foundation Integration",
-            targets: ["RFC 4007 Foundation Integration"]
+            name: "IETF RFC 4007 Foundation Integration",
+            targets: ["IETF RFC 4007 Foundation Integration"]
         ),
     ],
     traits: [
@@ -68,7 +68,7 @@ let package = Package(
     ],
     targets: [
         .target(
-            name: "RFC 4007",
+            name: "IETF RFC 4007",
             dependencies: [
                 .product(name: "IETF RFC", package: "ietf-rfc"),
                 .product(name: "RFC 4291", package: "ietf-rfc-4291"),
@@ -83,9 +83,9 @@ let package = Package(
             ]
         ),
         .testTarget(
-            name: "RFC 4007 Tests",
+            name: "IETF RFC 4007 Tests",
             dependencies: [
-                .target(name: "RFC 4007"),
+                .target(name: "IETF RFC 4007"),
                 .product(name: "RFC 4291", package: "ietf-rfc-4291"),
                 .product(name: "ASCII", package: "ascii"),
                 .product(name: "Byte", package: "byte"),
@@ -98,9 +98,9 @@ let package = Package(
             ]
         ),
         .target(
-            name: "RFC 4007 Foundation Integration",
+            name: "IETF RFC 4007 Foundation Integration",
             dependencies: [
-                .target(name: "RFC 4007"),
+                .target(name: "IETF RFC 4007"),
                 .product(name: "ASCII", package: "ascii"),
                 .product(name: "Byte", package: "byte"),
                 .product(name: "RFC 4291", package: "ietf-rfc-4291"),
@@ -109,10 +109,10 @@ let package = Package(
             ]
         ),
         .testTarget(
-            name: "RFC 4007 Foundation Integration Tests",
+            name: "IETF RFC 4007 Foundation Integration Tests",
             dependencies: [
-                .target(name: "RFC 4007"),
-                .target(name: "RFC 4007 Foundation Integration"),
+                .target(name: "IETF RFC 4007"),
+                .target(name: "IETF RFC 4007 Foundation Integration"),
                 .product(name: "RFC 4291", package: "ietf-rfc-4291"),
             ]
         ),
