@@ -1,5 +1,5 @@
 import IETF_RFC_4007
-import RFC_4291
+import IETF_RFC_4291
 import Testing
 
 enum `IETF.RFC.4007 Tests` {}

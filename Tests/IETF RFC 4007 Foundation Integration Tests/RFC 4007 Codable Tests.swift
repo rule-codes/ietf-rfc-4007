@@ -2,7 +2,7 @@
     import Foundation
     import IETF_RFC_4007
     import IETF_RFC_4007_Foundation_Integration
-    import RFC_4291
+    import IETF_RFC_4291
     import Testing
 
     @Suite

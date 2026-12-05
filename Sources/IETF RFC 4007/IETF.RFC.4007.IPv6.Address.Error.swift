@@ -1,4 +1,4 @@
-public import RFC_4291
+public import IETF_RFC_4291
 
 extension IETF.RFC.`4007`.IPv6.Address {
     public enum Error: Swift::Error, Sendable, Equatable {

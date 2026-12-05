@@ -2,8 +2,8 @@
     public import ASCII
     public import Binary
     public import Byte
-    import RFC_4291
-    import RFC_5952
+    import IETF_RFC_4291
+    import IETF_RFC_5952
     extension IETF.RFC.`4007`.IPv6.Address: ASCII.Parseable {
 
         public init<Bytes: Swift::Collection>(ascii bytes: Bytes) throws(Error)

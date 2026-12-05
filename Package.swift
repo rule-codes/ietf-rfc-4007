@@ -71,13 +71,13 @@ let package = Package(
             name: "IETF RFC 4007",
             dependencies: [
                 .product(name: "IETF RFC", package: "ietf-rfc"),
-                .product(name: "RFC 4291", package: "ietf-rfc-4291"),
+                .product(name: "IETF RFC 4291", package: "ietf-rfc-4291"),
                 .product(name: "ASCII", package: "ascii"),
                 .product(name: "Byte", package: "byte"),
                 .product(name: "Coder", package: "coder"),
                 .product(name: "Cursor", package: "cursor"),
                 .product(name: "Parser", package: "parser"),
-                .product(name: "RFC 5952", package: "ietf-rfc-5952"),
+                .product(name: "IETF RFC 5952", package: "ietf-rfc-5952"),
                 .product(name: "Serializer", package: "serializer"),
                 .product(name: "Binary", package: "binary"),
             ]
@@ -86,13 +86,13 @@ let package = Package(
             name: "IETF RFC 4007 Tests",
             dependencies: [
                 .target(name: "IETF RFC 4007"),
-                .product(name: "RFC 4291", package: "ietf-rfc-4291"),
+                .product(name: "IETF RFC 4291", package: "ietf-rfc-4291"),
                 .product(name: "ASCII", package: "ascii"),
                 .product(name: "Byte", package: "byte"),
                 .product(name: "Coder", package: "coder"),
                 .product(name: "Cursor", package: "cursor"),
                 .product(name: "Parser", package: "parser"),
-                .product(name: "RFC 5952", package: "ietf-rfc-5952"),
+                .product(name: "IETF RFC 5952", package: "ietf-rfc-5952"),
                 .product(name: "Serializer", package: "serializer"),
                 .product(name: "Binary", package: "binary"),
             ]
@@ -103,8 +103,8 @@ let package = Package(
                 .target(name: "IETF RFC 4007"),
                 .product(name: "ASCII", package: "ascii"),
                 .product(name: "Byte", package: "byte"),
-                .product(name: "RFC 4291", package: "ietf-rfc-4291"),
-                .product(name: "RFC 5952", package: "ietf-rfc-5952"),
+                .product(name: "IETF RFC 4291", package: "ietf-rfc-4291"),
+                .product(name: "IETF RFC 5952", package: "ietf-rfc-5952"),
                 .product(name: "Serializer", package: "serializer"),
             ]
         ),
@@ -113,7 +113,7 @@ let package = Package(
             dependencies: [
                 .target(name: "IETF RFC 4007"),
                 .target(name: "IETF RFC 4007 Foundation Integration"),
-                .product(name: "RFC 4291", package: "ietf-rfc-4291"),
+                .product(name: "IETF RFC 4291", package: "ietf-rfc-4291"),
             ]
         ),
     ],

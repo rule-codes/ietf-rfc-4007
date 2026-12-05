@@ -2,8 +2,8 @@
     import ASCII
     import Byte
     public import IETF_RFC_4007
-    import RFC_4291
-    import RFC_5952
+    import IETF_RFC_4291
+    import IETF_RFC_5952
     import Serializer
 
     extension IETF.RFC.`4007`.IPv6.Address: Encodable, Decodable {
