@@ -1,6 +1,6 @@
 # ietf-rfc-4007
 
-Use this package when an IPv6 address has to carry the zone it belongs to, such as `fe80::1%eth0`, and you need to read, write or check that text. Start from `IETF.RFC.`4007`.IPv6.ScopedAddress`. If you only need the address without a zone, use `IETF.RFC.`4291`.IPv6.Address` from swift-rfc-4291. For `Codable`, add the `IETF RFC 4007 Foundation Integration` product.
+Use this package when an IPv6 address has to carry the zone it belongs to, such as `fe80::1%eth0`, and you need to read, write or check that text. Start from `IETF.RFC.`4007`.IPv6.ScopedAddress`. If you only need the address without a zone, use `IETF.RFC.`4291`.IPv6.Address` from ietf-rfc-4291. For `Codable`, add the `IETF RFC 4007 Foundation Integration` product.
 
 ## Laws
 
