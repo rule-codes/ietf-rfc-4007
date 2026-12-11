@@ -27,7 +27,7 @@
 
         @Test
         func `reads an address with a zone and stops at the delimiter`() throws {
-            var input: ArraySlice<Byte> = "fe80::1%eth0]/path"
+            var input = [Byte](utf8: "fe80::1%eth0]/path")[...]
             let scoped = try IETF.RFC.`4007`.IPv6.Address.coder.parse(&input)
             #expect(scoped.address == IETF.RFC.`4291`.IPv6.Address(0xfe80, 0, 0, 0, 0, 0, 0, 1))
             #expect(scoped.zone?.rawValue == "eth0")
@@ -51,7 +51,7 @@
 
         @Test
         func `rejects a second percent sign in the zone`() {
-            var input: ArraySlice<Byte> = "fe80::1%eth%0"
+            var input = [Byte](utf8: "fe80::1%eth%0")[...]
             #expect(throws: IETF.RFC.`4007`.IPv6.Address.Error.invalidZone(.invalidCharacter("eth%0", byte: 0x25))) {
                 try IETF.RFC.`4007`.IPv6.Address.coder.parse(&input)
             }
@@ -60,7 +60,7 @@
 
         @Test
         func `reads an address without a zone`() throws {
-            var input: ArraySlice<Byte> = "2001:db8::1 rest"
+            var input = [Byte](utf8: "2001:db8::1 rest")[...]
             let scoped = try IETF.RFC.`4007`.IPv6.Address.coder.parse(&input)
             #expect(scoped.address == IETF.RFC.`4291`.IPv6.Address(0x2001, 0x0db8, 0, 0, 0, 0, 0, 1))
             #expect(scoped.zone == nil)
@@ -69,7 +69,7 @@
 
         @Test
         func `rejects a missing zone and restores the cursor`() {
-            var input: ArraySlice<Byte> = "fe80::1%"
+            var input = [Byte](utf8: "fe80::1%")[...]
             #expect(throws: IETF.RFC.`4007`.IPv6.Address.Error.missingZone) {
                 try IETF.RFC.`4007`.IPv6.Address.coder.parse(&input)
             }
@@ -78,7 +78,7 @@
 
         @Test
         func `rejects a missing address`() {
-            var input: ArraySlice<Byte> = "%eth0"
+            var input = [Byte](utf8: "%eth0")[...]
             #expect(throws: IETF.RFC.`4007`.IPv6.Address.Error.missingAddress) {
                 try IETF.RFC.`4007`.IPv6.Address.coder.parse(&input)
             }
@@ -86,7 +86,7 @@
 
         @Test
         func `rejects empty input`() {
-            var input: ArraySlice<Byte> = ""
+            var input = [Byte](utf8: "")[...]
             #expect(throws: IETF.RFC.`4007`.IPv6.Address.Error.empty) {
                 try IETF.RFC.`4007`.IPv6.Address.coder.parse(&input)
             }
@@ -94,7 +94,7 @@
 
         @Test
         func `rejects a malformed address`() {
-            var input: ArraySlice<Byte> = "fe80:::1%eth0"
+            var input = [Byte](utf8: "fe80:::1%eth0")[...]
             #expect(throws: IETF.RFC.`4007`.IPv6.Address.Error.self) {
                 try IETF.RFC.`4007`.IPv6.Address.coder.parse(&input)
             }
@@ -109,7 +109,7 @@
             var bytes: [Byte] = []
             try IETF.RFC.`4007`.IPv6.Address.coder.serialize(scoped, into: &bytes)
             var encoded = bytes[...]
-            #expect(encoded == "fe80::200:5eff:fe00:1:0%eth1")
+            #expect(encoded == [Byte](utf8: "fe80::200:5eff:fe00:1:0%eth1")[...])
             #expect(try IETF.RFC.`4007`.IPv6.Address.coder.parse(&encoded) == scoped)
             #expect(encoded.isEmpty)
         }
@@ -119,14 +119,14 @@
 
         @Test
         func `parses bytes with a zone`() throws {
-            let scoped = try IETF.RFC.`4007`.IPv6.Address(ascii: "fe80::1%eth0" as [Byte])
+            let scoped = try IETF.RFC.`4007`.IPv6.Address(ascii: [Byte](utf8: "fe80::1%eth0") as [Byte])
             #expect(scoped.address == IETF.RFC.`4291`.IPv6.Address(0xfe80, 0, 0, 0, 0, 0, 0, 1))
             #expect(scoped.zone?.rawValue == "eth0")
         }
 
         @Test
         func `parses bytes without a zone`() throws {
-            let scoped = try IETF.RFC.`4007`.IPv6.Address(ascii: "2001:db8::1" as [Byte])
+            let scoped = try IETF.RFC.`4007`.IPv6.Address(ascii: [Byte](utf8: "2001:db8::1") as [Byte])
             #expect(scoped.address == IETF.RFC.`4291`.IPv6.Address(0x2001, 0x0db8, 0, 0, 0, 0, 0, 1))
             #expect(scoped.zone == nil)
         }
@@ -137,7 +137,7 @@
                 address: IETF.RFC.`4291`.IPv6.Address(0xff02, 0, 0, 0, 0, 0, 0, 1),
                 zone: try IETF.RFC.`4007`.IPv6.Address.Zone("eth0")
             )
-            #expect(scoped.serialized == "ff02::1%eth0")
+            #expect(scoped.serialized == [Byte](utf8: "ff02::1%eth0"))
         }
 
         @Test
@@ -160,16 +160,16 @@
         @Test
         func `malformed inputs throw`() {
             #expect(throws: IETF.RFC.`4007`.IPv6.Address.Error.empty) {
-                try IETF.RFC.`4007`.IPv6.Address(ascii: "" as [Byte])
+                try IETF.RFC.`4007`.IPv6.Address(ascii: [Byte](utf8: "") as [Byte])
             }
             #expect(throws: IETF.RFC.`4007`.IPv6.Address.Error.missingZone) {
-                try IETF.RFC.`4007`.IPv6.Address(ascii: "fe80::1%" as [Byte])
+                try IETF.RFC.`4007`.IPv6.Address(ascii: [Byte](utf8: "fe80::1%") as [Byte])
             }
             #expect(throws: IETF.RFC.`4007`.IPv6.Address.Error.missingAddress) {
-                try IETF.RFC.`4007`.IPv6.Address(ascii: "%eth0" as [Byte])
+                try IETF.RFC.`4007`.IPv6.Address(ascii: [Byte](utf8: "%eth0") as [Byte])
             }
             #expect(throws: IETF.RFC.`4007`.IPv6.Address.Error.invalidZone(.invalidCharacter("eth 0", byte: 0x20))) {
-                try IETF.RFC.`4007`.IPv6.Address(ascii: "fe80::1%eth 0" as [Byte])
+                try IETF.RFC.`4007`.IPv6.Address(ascii: [Byte](utf8: "fe80::1%eth 0") as [Byte])
             }
         }
     }
