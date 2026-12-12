@@ -1,23 +1,25 @@
 #if Coder
-    import Byte
-    import Cursor
+    public import Byte
+    public import Cursor
 
+    @usableFromInline
     enum Scan {
     }
 
     extension Scan {
+        @inlinable
         static func run<Input: Cursor.`Protocol`<Byte, Never>>(
             _ input: inout Input,
+            into run: inout Run,
             while predicate: (UInt8) -> Bool
-        ) -> [Byte] {
-            var bytes: [Byte] = []
+        ) {
             while true {
                 let mark = input.checkpoint
                 guard let byte = input.next(), predicate(byte.bitPattern) else {
                     input.seek(to: mark)
-                    return bytes
+                    return
                 }
-                bytes.append(byte)
+                run.append(byte)
             }
         }
     }

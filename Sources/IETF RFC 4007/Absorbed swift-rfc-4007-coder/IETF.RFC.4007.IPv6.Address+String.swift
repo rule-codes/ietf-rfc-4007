@@ -1,11 +1,21 @@
 #if Coder
     import ASCII
+    import IETF_RFC_4291
+    import IETF_RFC_5952
     import Byte
 
     extension IETF.RFC.`4007`.IPv6.Address: CustomStringConvertible {
 
         public var description: String {
-            String(ascii: self)
+            var text = ""
+            IETF.RFC.`4291`.IPv6.Address.Text.Canonical.write(address) {
+                text.unicodeScalars.append(Unicode.Scalar($0.underlying))
+            }
+            if let zone {
+                text.unicodeScalars.append(Unicode.Scalar(ASCII.Code.percentSign.underlying))
+                text += zone.rawValue
+            }
+            return text
         }
     }
 
@@ -13,7 +23,7 @@
 
         public init?(_ description: String) {
             do throws(Error) {
-                try self.init(ascii: description.utf8.map(Byte.init(bitPattern:)))
+                try self.init(ascii: description.utf8.lazy.map(Byte.init(bitPattern:)))
             } catch {
                 return nil
             }

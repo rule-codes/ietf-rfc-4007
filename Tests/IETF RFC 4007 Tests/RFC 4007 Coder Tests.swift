@@ -35,6 +35,15 @@
         }
 
         @Test
+        func `reads a zone longer than the inline run`() throws {
+            let zone = String(repeating: "z", count: 80)
+            var input = [Byte](utf8: "fe80::1%\(zone)]")[...]
+            let scoped = try IETF.RFC.`4007`.IPv6.Address.coder.parse(&input)
+            #expect(scoped.zone?.rawValue == zone)
+            #expect(input.first == Byte(bitPattern: 0x5D))
+        }
+
+        @Test
         func `every zone a value can hold reads back through the coder`() throws {
             for text in ["eth0", "1", "en0.100", "wlan_0", "br-lan"] {
                 let scoped = IETF.RFC.`4007`.IPv6.Address(

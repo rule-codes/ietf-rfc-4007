@@ -2,10 +2,11 @@
     public import ASCII
     public import Binary
     public import Byte
-    import IETF_RFC_4291
+    public import IETF_RFC_4291
     import IETF_RFC_5952
     extension IETF.RFC.`4007`.IPv6.Address: ASCII.Parseable {
 
+        @inlinable
         public init<Bytes: Swift::Collection>(ascii bytes: Bytes) throws(Error)
         where Bytes.Element == Byte {
             guard !bytes.isEmpty else { throw Error.empty }
@@ -34,12 +35,27 @@
 
             let zone: Zone
             do throws(Zone.Error) {
-                zone = try Zone(String(decoding: zoneBytes, as: UTF8.self))
+                zone = try Zone(Self.text(zoneBytes))
             } catch {
                 throw Error.invalidZone(error)
             }
 
             self.init(address: address, zone: zone)
+        }
+    }
+
+    extension IETF.RFC.`4007`.IPv6.Address {
+
+        @inlinable
+        static func text<Bytes: Swift::Collection>(_ bytes: Bytes) -> String where Bytes.Element == Byte {
+            guard bytes.allSatisfy({ $0.bitPattern < 0x80 }) else {
+                return String(decoding: bytes.lazy.map(\.bitPattern), as: UTF8.self)
+            }
+            var text = ""
+            for byte in bytes {
+                text.unicodeScalars.append(Unicode.Scalar(byte.bitPattern))
+            }
+            return text
         }
     }
 
@@ -49,9 +65,7 @@
             _ scopedAddress: Self,
             into buffer: inout Buffer
         ) where Buffer.Element == ASCII.Code {
-            var address: [ASCII.Code] = []
-            IETF.RFC.`4291`.IPv6.Address.Text.Canonical().serialize(scopedAddress.address, into: &address)
-            buffer.append(contentsOf: address)
+            IETF.RFC.`4291`.IPv6.Address.Text.Canonical.write(scopedAddress.address) { buffer.append($0) }
             if let zone = scopedAddress.zone {
                 buffer.append(ASCII.Code.percentSign)
                 for byte in zone.description.utf8 { buffer.append(ASCII.Code(byte)) }
@@ -62,9 +76,11 @@
             _ scopedAddress: Self,
             into buffer: inout Buffer
         ) where Buffer.Element == Byte {
-            var codes: [ASCII.Code] = []
-            Self.serialize(scopedAddress, into: &codes)
-            buffer.append(contentsOf: codes.map({ $0.byte }))
+            IETF.RFC.`4291`.IPv6.Address.Text.Canonical.write(scopedAddress.address) { buffer.append($0.byte) }
+            if let zone = scopedAddress.zone {
+                buffer.append(ASCII.Code.percentSign.byte)
+                for byte in zone.description.utf8 { buffer.append(Byte(bitPattern: byte)) }
+            }
         }
     }
 #endif
