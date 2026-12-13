@@ -8,15 +8,15 @@
 
     extension Allocations {
         @Test
-        func `IETF RFC 4007 counted by hand`() {
+        func `IETF RFC 4007 counted by hand`() throws {
             let linkLocal = IETF.RFC.`4291`.IPv6.Address(0xfe80, 0, 0, 0, 0, 0, 0, 1)
-            let zone = try? IETF.RFC.`4007`.IPv6.Address.Zone("eth0")
+            let zone = try IETF.RFC.`4007`.IPv6.Address.Zone("eth0")
             let scoped = IETF.RFC.`4007`.IPv6.Address(address: linkLocal, zone: zone)
             Self.record("IETF.RFC.`4007`.IPv6.Address.Zone.init(_:)", expected: 0) {
-                Benchmark.consume(try? IETF.RFC.`4007`.IPv6.Address.Zone("eth0"))
+                do { Benchmark.consume(try IETF.RFC.`4007`.IPv6.Address.Zone("eth0")) } catch {}
             }
             Self.record("IETF.RFC.`4007`.IPv6.Address.Zone.description", expected: 0) {
-                Benchmark.consume(zone?.description)
+                Benchmark.consume(zone.description)
             }
             Self.record("IETF.RFC.`4007`.IPv6.Address.init(address:zone:)", expected: 0) {
                 Benchmark.consume(IETF.RFC.`4007`.IPv6.Address(address: linkLocal, zone: zone))
@@ -30,10 +30,10 @@
         }
 
         @Test
-        func `IETF RFC 4007 text counted by hand`() {
+        func `IETF RFC 4007 text counted by hand`() throws {
             typealias Address = IETF.RFC.`4007`.IPv6.Address
             let linkLocal = IETF.RFC.`4291`.IPv6.Address(0xfe80, 0, 0, 0, 0, 0, 0, 1)
-            let zone = try? Address.Zone("eth0")
+            let zone = try Address.Zone("eth0")
             let scoped = Address(address: linkLocal, zone: zone)
             let text = [Byte](utf8: "fe80::1%eth0")
             var codes: [ASCII.Code] = []
