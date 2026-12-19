@@ -8,7 +8,7 @@
 
         public var description: String {
             var text = ""
-            IETF.RFC.`4291`.IPv6.Address.Text.Canonical.write(address) {
+            IETF.RFC.`5952`.Canonical.write(address) {
                 text.unicodeScalars.append(Unicode.Scalar($0.underlying))
             }
             if let zone {

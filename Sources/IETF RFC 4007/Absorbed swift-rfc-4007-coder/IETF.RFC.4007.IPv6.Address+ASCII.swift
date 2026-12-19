@@ -65,7 +65,7 @@
             _ scopedAddress: Self,
             into buffer: inout Buffer
         ) where Buffer.Element == ASCII.Code {
-            IETF.RFC.`4291`.IPv6.Address.Text.Canonical.write(scopedAddress.address) { buffer.append($0) }
+            IETF.RFC.`5952`.Canonical.write(scopedAddress.address) { buffer.append($0) }
             if let zone = scopedAddress.zone {
                 buffer.append(ASCII.Code.percentSign)
                 for byte in zone.description.utf8 { buffer.append(ASCII.Code(byte)) }
@@ -76,7 +76,7 @@
             _ scopedAddress: Self,
             into buffer: inout Buffer
         ) where Buffer.Element == Byte {
-            IETF.RFC.`4291`.IPv6.Address.Text.Canonical.write(scopedAddress.address) { buffer.append($0.byte) }
+            IETF.RFC.`5952`.Canonical.write(scopedAddress.address) { buffer.append($0.byte) }
             if let zone = scopedAddress.zone {
                 buffer.append(ASCII.Code.percentSign.byte)
                 for byte in zone.description.utf8 { buffer.append(Byte(bitPattern: byte)) }
