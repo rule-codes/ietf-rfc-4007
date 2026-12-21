@@ -101,11 +101,11 @@ let package = Package(
             name: "IETF RFC 4007 Foundation Integration",
             dependencies: [
                 .target(name: "IETF RFC 4007"),
-                .product(name: "ASCII", package: "ascii"),
-                .product(name: "Byte", package: "byte"),
-                .product(name: "IETF RFC 4291", package: "ietf-rfc-4291"),
-                .product(name: "IETF RFC 5952", package: "ietf-rfc-5952"),
-                .product(name: "Serializer", package: "serializer"),
+                .product(name: "ASCII", package: "ascii", condition: .when(traits: ["Coder"])),
+                .product(name: "Byte", package: "byte", condition: .when(traits: ["Coder"])),
+                .product(name: "IETF RFC 4291", package: "ietf-rfc-4291", condition: .when(traits: ["Coder"])),
+                .product(name: "IETF RFC 5952", package: "ietf-rfc-5952", condition: .when(traits: ["Coder"])),
+                .product(name: "Serializer", package: "serializer", condition: .when(traits: ["Coder"])),
             ]
         ),
         .testTarget(
