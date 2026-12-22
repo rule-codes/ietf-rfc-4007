@@ -134,6 +134,13 @@
         }
 
         @Test
+        func `rejects a zone outside ASCII and names it as it was written`() {
+            #expect(throws: IETF.RFC.`4007`.IPv6.Address.Error.invalidZone(.invalidCharacter("éth0", byte: 0xC3))) {
+                try IETF.RFC.`4007`.IPv6.Address(ascii: [Byte](utf8: "fe80::1%éth0") as [Byte])
+            }
+        }
+
+        @Test
         func `parses bytes without a zone`() throws {
             let scoped = try IETF.RFC.`4007`.IPv6.Address(ascii: [Byte](utf8: "2001:db8::1") as [Byte])
             #expect(scoped.address == IETF.RFC.`4291`.IPv6.Address(0x2001, 0x0db8, 0, 0, 0, 0, 0, 1))

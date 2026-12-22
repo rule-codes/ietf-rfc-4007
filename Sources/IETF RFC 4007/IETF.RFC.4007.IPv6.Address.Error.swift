@@ -1,7 +1,7 @@
 public import IETF_RFC_4291
 
 extension IETF.RFC.`4007`.IPv6.Address {
-    public enum Error: Swift::Error, Sendable, Equatable {
+    public enum Error: Swift::Error, Equatable {
         case empty
         case invalidAddress(_ underlying: IETF.RFC.`4291`.IPv6.Address.Error)
         case missingAddress

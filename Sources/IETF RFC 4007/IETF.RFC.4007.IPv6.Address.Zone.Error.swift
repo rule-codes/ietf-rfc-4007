@@ -1,5 +1,5 @@
 extension IETF.RFC.`4007`.IPv6.Address.Zone {
-    public enum Error: Swift::Error, Sendable, Equatable {
+    public enum Error: Swift::Error, Equatable {
         case empty
         case invalidCharacter(_ zone: String, byte: UInt8)
     }
@@ -17,3 +17,5 @@ extension IETF.RFC.`4007`.IPv6.Address.Zone.Error: CustomStringConvertible {
         }
     }
 }
+
+extension IETF.RFC.`4007`.IPv6.Address.Zone.Error: Swift.Hashable {}
