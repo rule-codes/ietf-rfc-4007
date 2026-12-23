@@ -30,3 +30,5 @@ extension IETF.RFC.`4007`.IPv6.Address.Error: CustomStringConvertible {
         }
     }
 }
+
+extension IETF.RFC.`4007`.IPv6.Address.Error: Swift.Hashable {}
