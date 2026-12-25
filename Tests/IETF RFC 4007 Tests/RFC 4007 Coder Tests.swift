@@ -1,5 +1,6 @@
 #if Coder
     import ASCII
+    import ASCII_Grammar
     import Byte
     import Coder
     import Cursor
