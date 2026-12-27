@@ -33,6 +33,7 @@
 
             #expect(String(decoding: encoded, as: UTF8.self) == #"{"address":"2001:db8::1"}"#)
             #expect(try JSONDecoder().decode(IETF.RFC.`4007`.IPv6.Address.self, from: encoded) == scoped)
+            #expect(try JSONDecoder().decode(IETF.RFC.`4007`.IPv6.Address.self, from: Data(#"{"address":"2001:db8::1","zone":null}"#.utf8)) == scoped)
         }
 
         @Test(.timeLimit(.minutes(1)))

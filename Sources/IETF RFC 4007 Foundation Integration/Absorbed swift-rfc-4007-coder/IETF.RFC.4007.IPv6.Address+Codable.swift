@@ -51,7 +51,7 @@
 
             var container = encoder.container(keyedBy: CodingKeys.self)
             try container.encode(text, forKey: .address)
-            try container.encodeIfPresent(zone?.description, forKey: .zone)
+            if let zone { try container.encode(zone.rawValue, forKey: .zone) }
         }
     }
 #endif

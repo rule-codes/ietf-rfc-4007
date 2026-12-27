@@ -1,0 +1,23 @@
+[
+  {
+    "place": "Sources/IETF RFC 4007 Foundation Integration/Absorbed swift-rfc-4007-coder/IETF.RFC.4007.IPv6.Address+Codable.swift init unseen",
+    "digest": "b74f1ff9393f2db6-1139236a2c7327f2",
+    "claim": "safe",
+    "reason": "decodeIfPresent(_:forKey:) takes every type and every key, and throws where the value is no String. A key that is missing or null gives nil. It is handed String.self and the key zone.",
+    "writer": 10033
+  },
+  {
+    "place": "Sources/IETF RFC 4007/Absorbed swift-rfc-4007-coder/IETF.RFC.4007.IPv6.Address+ASCII.swift serialize call",
+    "digest": "a30bbdb034cdf542-3eb3d0dc3a30bf4a",
+    "claim": "safe",
+    "reason": "The bytes are those of a Zone. Its one public initializer throws for each byte that isZoneByte(_:) refuses, and that function takes letters, digits, '-', '.' and '_' only, all below 0x80. The unchecked initializer is internal and only that one calls it.",
+    "writer": 10033
+  },
+  {
+    "place": "Sources/IETF RFC 4007/Absorbed swift-rfc-4007-coder/Scan.Run.swift subscript index",
+    "digest": "9ceafe57878545bc-11a38b06608e2a16",
+    "claim": "safe",
+    "reason": "The type is internal. Its positions run from startIndex, 0, up to endIndex, count, and append(_:) raises count only while it is below storage.count. The one caller, Coder.parse(_:), hands a run to init(ascii:), which reads it by firstIndex(of:) and slices.",
+    "writer": 10033
+  }
+]
