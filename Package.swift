@@ -65,6 +65,7 @@ let package = Package(
             traits: ["Coder"]
         ),
         .package(url: "https://github.com/rule-codes/serializer", branch: "main"),
+        .package(url: "https://github.com/rule-codes/standard-library-extensions", branch: "main"),
     ],
     targets: [
         .target(
@@ -114,6 +115,7 @@ let package = Package(
                 .target(name: "IETF RFC 4007"),
                 .target(name: "IETF RFC 4007 Foundation Integration"),
                 .product(name: "IETF RFC 4291", package: "ietf-rfc-4291"),
+                .product(name: "Standard Library Extensions Test Support", package: "standard-library-extensions"),
             ]
         ),
     ],
