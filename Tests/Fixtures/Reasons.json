@@ -1,12 +1,5 @@
 [
   {
-    "place": "Sources/IETF RFC 4007 Foundation Integration/Absorbed swift-rfc-4007-coder/IETF.RFC.4007.IPv6.Address+Codable.swift init unseen",
-    "digest": "b74f1ff9393f2db6-c73962b309a61f85",
-    "claim": "safe",
-    "reason": "decodeIfPresent(_:forKey:) takes every type and every key, and throws where the value is no String. A key that is missing or null gives nil. It is handed String.self and the key zone.",
-    "writer": 11711
-  },
-  {
     "place": "Sources/IETF RFC 4007/Absorbed swift-rfc-4007-coder/IETF.RFC.4007.IPv6.Address+ASCII.swift serialize call",
     "digest": "a30bbdb034cdf542-234f38a49ac226dd",
     "claim": "safe",
