@@ -115,7 +115,7 @@ let package = Package(
                 .target(name: "IETF RFC 4007"),
                 .target(name: "IETF RFC 4007 Foundation Integration"),
                 .product(name: "IETF RFC 4291", package: "ietf-rfc-4291"),
-                .product(name: "Standard Library Extensions Test Support", package: "standard-library-extensions"),
+                .product(name: "Standard Library Extensions Test Support", package: "standard-library-extensions", condition: .when(traits: ["Coder"])),
             ]
         ),
     ],
