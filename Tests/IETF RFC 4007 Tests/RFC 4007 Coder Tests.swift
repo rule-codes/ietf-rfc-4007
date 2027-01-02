@@ -168,7 +168,7 @@
                 "::",
             ]
             for text in golden {
-                let parsed = try IETF.RFC.`4007`.IPv6.Address(ascii: [Byte](utf8: text))
+                let parsed = try IETF.RFC.`4007`.IPv6.Address(ascii: text)
                 #expect(String(parsed) == text)
                 #expect(try IETF.RFC.`4007`.IPv6.Address(ascii: parsed.serialized) == parsed)
             }

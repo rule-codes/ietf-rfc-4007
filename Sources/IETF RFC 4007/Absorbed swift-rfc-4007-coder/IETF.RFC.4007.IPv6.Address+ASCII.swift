@@ -50,7 +50,7 @@
         @inlinable
         static func text<Bytes: Swift::Collection>(_ bytes: Bytes) -> String where Bytes.Element == Byte {
             guard bytes.allSatisfy({ $0.bitPattern < 0x80 }) else {
-                return String(decoding: bytes.lazy.map { $0.bitPattern }, as: UTF8.self)
+                return String(decoding: bytes, as: UTF8.self)
             }
             var text = ""
             for byte in bytes {
